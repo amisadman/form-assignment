@@ -1,6 +1,22 @@
 let editId = null;
 const API_URL = "data.php?api=1";
+function formatDateTime(created_at) {
+  const date = new Date(created_at);
 
+  const formattedDate = date.toLocaleDateString("en-US", {
+    month: "short", // Oct
+    day: "2-digit", // 18
+    year: "numeric", // 2025
+  });
+
+  const formattedTime = date.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true, // AM/PM
+  });
+
+  return `${formattedDate} • ${formattedTime}`;
+}
 // Fetch Data
 async function fetchData() {
   const res = await fetch("data.php?api=1");
@@ -14,7 +30,9 @@ async function fetchData() {
         <div class="bg-gray-800 p-4 rounded-md shadow-md border border-gray-700">
           <div class="flex justify-between items-center mb-2">
             <strong class="text-gray-200">${item.name}</strong>
-            <em class="text-sm text-gray-400">${item.created_at}</em>
+            <em class="text-sm text-gray-400">${formatDateTime(
+              item.created_at
+            )}</em>
           </div>
           <p class="text-gray-300 mb-2">${item.message}</p>
           <div class="flex space-x-2">
